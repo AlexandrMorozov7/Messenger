@@ -1,7 +1,9 @@
 package com.example.messenger;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,6 +12,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class CreateMessageActivity extends AppCompatActivity {
+
+    private EditText editTextMessage;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,8 +25,14 @@ public class CreateMessageActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        editTextMessage = findViewById(R.id.editTextMessage);
     }
 
     public void onClickSendMessage(View view) {
+        String message = editTextMessage.getText().toString();
+        Intent intent = new Intent(this, ReceiveMessageActivity.class);
+        intent.putExtra("message", message);
+        startActivity(intent);
     }
 }
