@@ -1,6 +1,8 @@
 package com.example.messenger;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,9 +11,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class ReceiveMessageActivity extends AppCompatActivity {
-
+        private TextView textViewRecieverMessage;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_receive_message);
@@ -20,5 +23,10 @@ public class ReceiveMessageActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        textViewRecieverMessage = findViewById(R.id.textViewRecieverMessage);
+        Intent intent = getIntent();
+        String message = intent.getStringExtra("message");
+
+        textViewRecieverMessage.setText(message);
     }
 }
