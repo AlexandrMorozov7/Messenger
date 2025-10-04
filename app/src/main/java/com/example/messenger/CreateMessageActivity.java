@@ -31,8 +31,10 @@ public class CreateMessageActivity extends AppCompatActivity {
 
     public void onClickSendMessage(View view) {
         String message = editTextMessage.getText().toString();
-        Intent intent = new Intent(this, ReceiveMessageActivity.class);
-        intent.putExtra("message", message);
-        startActivity(intent);
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, message);
+        Intent chooseIntent = Intent.createChooser(intent, "Как вы хотите отправить сообщение?");
+        startActivity(chooseIntent);
     }
 }
